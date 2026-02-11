@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Untuk Kamu🎀</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+
+            background: url("background.JPG") no-repeat center center;
+            background-size: cover;
+        }
+
+        button {
+            padding: 18px 35px;
+            font-size: 18px;
+            border: none;
+            border-radius: 15px;
+            background-color: rgba(255, 77, 166, 0.9);
+            color: white;
+            cursor: pointer;
+        }
+
+        .popup {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 320px;
+            animation: muncul 0.5s ease;
+        }
+
+        .popup img {
+            width: 200px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+        }
+
+        #teks {
+            min-height: 60px;
+        }
+
+        @keyframes muncul {
+            from { transform: scale(0.6); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+<button onclick="buka()">Klik Aku </button>
+
+<div class="popup" id="popup">
+    <div class="popup-content">
+        <h2>Untuk Kamu 💐</h2>
+        <img src="bunga.WEBP">
+        <p id="teks"></p>
+    </div>
+</div>
+
+<audio id="musik" loop>
+    <source src="musik.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function buka() {
+    document.getElementById("popup").style.display = "flex";
+    document.getElementById("musik").play();
+    ketikTeks();
+}
+
+let isiPesan = "너를 만난 건 내 인생 최고의 선물이야.";
+let i = 0;
+
+function ketikTeks() {
+    if (i < isiPesan.length) {
+        document.getElementById("teks").innerHTML += isiPesan.charAt(i);
+        i++;
+        setTimeout(ketikTeks, 50);
+    }
+}
+</script>
+
+</body>
+</html>
